@@ -26,8 +26,8 @@
         title: '退職後の保険・年金・家計をFPに無料相談する',
         description: '国保・任意継続の切り替えや加給年金・繰下げ戦略など、あなたの世帯条件に合わせた最適解をプロに無料で確認できます。',
         ctaText: '保険・家計の無料相談をチェック',
-        url: '',
-        is_active: false,
+        url: 'https://px.a8.net/svt/ejp?a8mat=4BJ32B+201GZ6+4GN2+1NJK7M',
+        is_active: true,
         is_pr: true
       },
       taishoku_agency: {
