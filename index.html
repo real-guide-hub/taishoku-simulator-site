@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>退職・年金「損得一発シミュレーター」｜やさしい退職ガイド</title>
+  <meta name="description" content="65歳前々日退職の失業保険差額、健康保険（国保vs任意継続）の年間比較、年金繰下げ×加給年金の損リスクを30秒で無料試算。登録不要・入力データはブラウザ内のみで計算。">
+  <meta property="og:title" content="退職・年金「損得一発シミュレーター」｜やさしい退職ガイド">
+  <meta property="og:description" content="失業保険・健康保険（国保vs任意継続）・年金繰下げ×加給年金の損得を30秒で一発試算。完全無料・登録不要。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "退職・年金「損得一発シミュレーター」",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "isAccessibleForFree": true,
+    "description": "失業保険の退職日による損得、健康保険（国民健康保険と任意継続）の年間比較、年金繰下げ待機と加給年金のもらい損ねリスクをブラウザ上で無料試算できるWebアプリです。",
+    "publisher": {
+      "@type": "Organization",
+      "name": "やさしい退職ガイド 損しないお金の知恵",
+      "url": "https://note.com/yasashii_taishok"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "65歳誕生日の前々日に退職すると失業保険が増えるのはなぜですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "法律上、年齢は誕生日の前日に1歳加算されます。そのため65歳誕生日の前々日までに退職すると「64歳退職（一般受給資格者）」扱いとなり最大150日分（会社都合は最大240日分）の基本手当対象となりますが、前日以降の退職は「65歳以上（高年齢求職者給付金）」扱いとなり一時金最大50日分になるため大きな差が生じます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "退職後の健康保険は「国民健康保険」と「任意継続」どちらが得ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1年目は前年年収が高かったり扶養家族がいる場合、標準報酬月額の上限があり扶養人数で保険料が増えない「任意継続」が有利になりやすいです。一方、会社都合（非自発的失業）の軽減特例が使える場合や、収入が減った2年目は「国民健康保険」が安くなるケースが多くあります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "会社都合退職だと国民健康保険が安くなる特例とは何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "倒産・解雇・雇止め等の非自発的失業（離職理由コード11・12・21・22・23・31・32・33・34）に該当すると、前年の給与所得を100分の30とみなして国民健康保険料を計算する軽減制度が最大2年度分適用されます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "年金を繰下げ待機している間、加給年金はどうなりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "老齢厚生年金を繰下げ待機している間は、加給年金（年間約41.6万円目安）が支給停止となり、後から遡って受け取ることもできません。老齢基礎年金だけを繰下げて老齢厚生年金は65歳から受け取ることで、加給年金を満額受け取りながら将来の年金額を増やす方法があります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "加給年金をもらうための主な条件は何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "原則として、本人の厚生年金加入期間が20年以上あり、65歳時点で生計を維持している年下の配偶者（65歳未満）がいて、配偶者自身の厚生年金加入期間が20年未満であることなどが条件です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "任意継続に加入したあと、2年目に国民健康保険へ切り替えられますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい、可能です。任意継続は本人の申し出により任意脱退できる制度になっており、2年目に前年所得が下がって国民健康保険の方が安くなるタイミングで切り替える方が多くいます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "失業保険（基本手当）と老齢厚生年金は同時にもらえますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "65歳未満の特別支給の老齢厚生年金と失業保険の基本手当は同時に受け取れず、基本手当を優先すると年金が支給停止になります。一方、65歳以降の高年齢求職者給付金（一時金）は老齢厚生年金と併給可能です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "このシミュレーターに入力した年収や年齢データは外部に送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。すべての計算はお使いのスマートフォンやパソコンのブラウザ内のみで完結しており、入力データがサーバーへ送信・保存されることは一切ありません。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="header-badge">やさしい退職ガイド 損しないお金の知恵</span>
+      <h1 class="site-title">退職・年金「損得一発シミュレーター」</h1>
+      <p class="site-subtitle">失業保険・健康保険・加給年金の「知らないと数十万円損する分かれ道」を30秒で試算</p>
+      <div class="trust-bar">
+        <span class="trust-pill">完全無料</span>
+        <span class="trust-pill">登録不要</span>
+        <span class="trust-pill">ブラウザ内計算（外部送信なし）</span>
+        <span class="trust-pill">2026年度目安</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="disclaimer-box">
+      <strong>【ご利用前のご注意】</strong>本ツールの試算結果は一般的な公的制度に基づく概算目安であり、お住まいの自治体・ご加入の健保組合・年度改定・個別条件により実際の金額は異なります。最終確認はハローワーク・年金事務所・自治体窓口等へご確認ください。
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="シミュレーター切り替え">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="unemployment" id="tab-btn-unemployment">
+        <span class="tab-num">ツール1</span>
+        <span>失業保険<br>退職日損得</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="health" id="tab-btn-health">
+        <span class="tab-num">ツール2</span>
+        <span>健康保険<br>国保vs任継</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pension" id="tab-btn-pension">
+        <span class="tab-num">ツール3</span>
+        <span>年金繰下げ<br>加給年金</span>
+      </button>
+    </nav>
+
+    <!-- ================= タブ1：失業保険 ================= -->
+    <section class="tab-panel active" id="panel-unemployment" role="tabpanel" aria-labelledby="tab-btn-unemployment">
+      <div class="card">
+        <h2 class="card-title">失業保険「退職日で変わる損得」シミュレーター</h2>
+        <p class="card-lead">年齢・月収・加入期間を選ぶだけで受給総額の目安を即計算。60〜65歳の方は「65歳誕生日の前々日退職」との差額も自動比較します。</p>
+
+        <div class="form-group">
+          <label class="form-label" for="u-age">退職時の年齢区分</label>
+          <select class="form-select" id="u-age">
+            <option value="under30">20〜29歳</option>
+            <option value="30to44">30〜44歳</option>
+            <option value="45to59">45〜59歳</option>
+            <option value="60to64">60〜64歳</option>
+            <option value="pre65" selected>64歳11ヶ月（65歳誕生日の前々日退職）</option>
+            <option value="over65">65歳到達日以降（誕生日の前日以降退職）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="u-salary">
+            <span>退職前6ヶ月の平均月収（賞与除く・額面）</span>
+            <span class="value-badge" id="u-salary-val">30万円</span>
+          </label>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" data-target="u-salary" data-step="-1" aria-label="月収を1万円減らす">−</button>
+            <input type="range" class="range-input" id="u-salary" min="15" max="60" step="1" value="30">
+            <button type="button" class="step-btn" data-target="u-salary" data-step="1" aria-label="月収を1万円増やす">＋</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="u-period">雇用保険の加入期間</label>
+          <select class="form-select" id="u-period">
+            <option value="under1">1年未満</option>
+            <option value="1to4">1〜4年</option>
+            <option value="5to9">5〜9年</option>
+            <option value="10to19">10〜19年</option>
+            <option value="20plus" selected>20年以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">退職理由</span>
+          <div class="radio-grid">
+            <div class="radio-option">
+              <input type="radio" name="u-reason" id="u-reason-vol" value="voluntary" checked>
+              <label for="u-reason-vol">自己都合・定年退職</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="u-reason" id="u-reason-inv" value="involuntary">
+              <label for="u-reason-inv">会社都合・特定受給/特定理由</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card" id="u-result" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= タブ2：健康保険 ================= -->
+    <section class="tab-panel" id="panel-health" role="tabpanel" aria-labelledby="tab-btn-health">
+      <div class="card">
+        <h2 class="card-title">健康保険「国保 vs 任意継続」年間比較シミュレーター</h2>
+        <p class="card-lead">退職後1年目の保険料を比較します。会社都合（非自発的失業）の「給与所得30/100軽減特例」や扶養家族の人数差も自動反映します。</p>
+
+        <div class="form-group">
+          <label class="form-label" for="h-monthly">
+            <span>退職前の月収目安（標準報酬月額の目安）</span>
+            <span class="value-badge" id="h-monthly-val">35万円</span>
+          </label>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" data-target="h-monthly" data-step="-1" aria-label="月収を1万円減らす">−</button>
+            <input type="range" class="range-input" id="h-monthly" min="15" max="60" step="1" value="35">
+            <button type="button" class="step-btn" data-target="h-monthly" data-step="1" aria-label="月収を1万円増やす">＋</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="h-annual">
+            <span>前年の給与年収目安（源泉徴収票の支払金額）</span>
+            <span class="value-badge" id="h-annual-val">500万円</span>
+          </label>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" data-target="h-annual" data-step="-20" aria-label="年収を20万円減らす">−</button>
+            <input type="range" class="range-input" id="h-annual" min="150" max="1200" step="10" value="500">
+            <button type="button" class="step-btn" data-target="h-annual" data-step="20" aria-label="年収を20万円増やす">＋</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="h-dependents">扶養家族の人数（本人を除く）</label>
+          <select class="form-select" id="h-dependents">
+            <option value="0">0人（本人のみ）</option>
+            <option value="1" selected>1人（配偶者など）</option>
+            <option value="2">2人</option>
+            <option value="3">3人</option>
+            <option value="4">4人以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="h-age">年齢区分（介護保険の有無）</label>
+          <select class="form-select" id="h-age">
+            <option value="under40">40歳未満（介護保険なし）</option>
+            <option value="40to64" selected>40〜64歳（介護保険あり）</option>
+            <option value="over65">65歳以上（介護保険は別徴収）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">退職理由（国保の軽減特例）</span>
+          <div class="radio-grid">
+            <div class="radio-option">
+              <input type="radio" name="h-reason" id="h-reason-vol" value="voluntary" checked>
+              <label for="h-reason-vol">自己都合・定年退職</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="h-reason" id="h-reason-inv" value="involuntary">
+              <label for="h-reason-inv">会社都合等（非自発的失業）</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card" id="h-result" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= タブ3：年金繰下げ×加給年金 ================= -->
+    <section class="tab-panel" id="panel-pension" role="tabpanel" aria-labelledby="tab-btn-pension">
+      <div class="card">
+        <h2 class="card-title">年金「繰下げ待機 × 加給年金」損リスク診断</h2>
+        <p class="card-lead">年金を繰下げると年8.4%増えますが、待機中は「加給年金（年額約41.6万円目安）」が止まります。もらい損ね総額を自動診断します。</p>
+
+        <div class="form-group">
+          <span class="form-label">本人の厚生年金加入期間</span>
+          <div class="radio-grid">
+            <div class="radio-option">
+              <input type="radio" name="p-kosei" id="p-kosei-20plus" value="20plus" checked>
+              <label for="p-kosei-20plus">20年以上</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="p-kosei" id="p-kosei-under20" value="under20">
+              <label for="p-kosei-under20">20年未満</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-start-age">
+            <span>年金受給開始の希望年齢（繰下げ）</span>
+            <span class="value-badge" id="p-start-age-val">70歳</span>
+          </label>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" data-target="p-start-age" data-step="-1" aria-label="受給年齢を1歳下げる">−</button>
+            <input type="range" class="range-input" id="p-start-age" min="65" max="70" step="1" value="70">
+            <button type="button" class="step-btn" data-target="p-start-age" data-step="1" aria-label="受給年齢を1歳上げる">＋</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">生計を維持している年下の配偶者はいますか？</span>
+          <div class="radio-grid">
+            <div class="radio-option">
+              <input type="radio" name="p-spouse" id="p-spouse-yes" value="yes" checked>
+              <label for="p-spouse-yes">いる（年下配偶者あり）</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="p-spouse" id="p-spouse-no" value="no">
+              <label for="p-spouse-no">いない（独身・年上/同い年）</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="p-spouse-details">
+          <div class="form-group">
+            <label class="form-label" for="p-age-diff">
+              <span>配偶者との年齢差（何歳年下か）</span>
+              <span class="value-badge" id="p-age-diff-val">4歳年下</span>
+            </label>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" data-target="p-age-diff" data-step="-1" aria-label="年齢差を1歳減らす">−</button>
+              <input type="range" class="range-input" id="p-age-diff" min="0" max="15" step="1" value="4">
+              <button type="button" class="step-btn" data-target="p-age-diff" data-step="1" aria-label="年齢差を1歳増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">配偶者の厚生年金加入期間は20年未満ですか？</span>
+            <div class="radio-grid">
+              <div class="radio-option">
+                <input type="radio" name="p-spouse-kosei" id="p-sk-yes" value="yes" checked>
+                <label for="p-sk-yes">はい（20年未満）</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="p-spouse-kosei" id="p-sk-no" value="no">
+                <label for="p-sk-no">いいえ（20年以上）</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card" id="p-result" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= 安心表記＆実践Q&A 8問 ================= -->
+    <section class="card faq-section" id="faq">
+      <h2 class="card-title">退職・保険・年金のよくある質問（8選）</h2>
+      <p class="card-lead">完全無料・登録不要・入力データはブラウザ内のみで計算（サーバー送信なし）で安心して何度でも試算できます。</p>
+
+      <details class="faq-item" open>
+        <summary>65歳誕生日の前々日に退職すると失業保険が増えるのはなぜですか？</summary>
+        <p class="faq-answer">法律上、年齢は誕生日の前日に1歳加算されます。65歳誕生日の前々日までに退職すれば「64歳退職」となり一般の基本手当（最大150日・会社都合最大240日）の対象になりますが、前日以降だと「65歳以上（一時金最大50日）」になるため、退職日1日の違いで数十万円〜100万円近い差が出ることがあります。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>退職後の健康保険は「国保」と「任意継続」どちらが得ですか？</summary>
+        <p class="faq-answer">1年目は前年年収が高かったり扶養家族がいる場合、上限キャップがあり扶養人数で保険料が変わらない「任意継続」が有利になりやすいです。一方、会社都合の軽減特例が使える方や、収入が減った2年目は「国民健康保険」の方が安くなるケースが多いです。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>会社都合退職だと国民健康保険が安くなる特例とは？</summary>
+        <p class="faq-answer">倒産・解雇・雇止め等の「非自発的失業」に該当すると、前年の給与所得を30/100（7割引き）とみなして国保料を計算してくれる軽減特例があります。離職票を持って市区町村の窓口で申請する必要があります。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>年金を繰下げ待機している間、加給年金はどうなりますか？</summary>
+        <p class="faq-answer">老齢厚生年金を繰下げ待機している間は加給年金（年間約41.6万円目安）も支給停止となり、後から受け取ることはできません。「老齢基礎年金だけ繰下げ、老齢厚生年金は65歳から受給する」分離受給を検討するのが定番の対策です。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>加給年金をもらうための主な条件は何ですか？</summary>
+        <p class="faq-answer">本人の厚生年金加入期間が原則20年以上あり、65歳時点で生計を維持している年下の配偶者（65歳未満）がいて、配偶者自身の厚生年金加入期間が20年未満であることなどが条件です。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>任意継続に加入したあと、2年目に国保へ切り替えられますか？</summary>
+        <p class="faq-answer">はい、可能です。任意継続は本人の申し出により任意脱退できるため、1年目は任意継続・2年目は前年所得が下がったタイミングで国保へ切り替えることで2年間の合計保険料を抑えられる場合があります。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>失業保険（基本手当）と老齢厚生年金は同時にもらえますか？</summary>
+        <p class="faq-answer">65歳未満の特別支給の老齢厚生年金と基本手当は同時にもらえません（基本手当を優先すると年金が止まります）。なお、65歳以降の高年齢求職者給付金（一時金）は老齢厚生年金と併給できます。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>入力した年収や年齢のデータは外部に送信されますか？</summary>
+        <p class="faq-answer">一切送信されません。本ツールは完全無料の静的Webアプリであり、すべての計算はお使いのブラウザ内だけで実行されます。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://note.com/yasashii_taishok" target="_blank" rel="noopener noreferrer">公式note「やさしい退職ガイド」</a>
+        <a href="https://note.com/yasashii_jikka" target="_blank" rel="noopener noreferrer">姉妹note「やさしい実家じまいと相続の手続き」</a>
+      </div>
+      <p>※本サイトの試算は一般的な公的制度に基づく概算目安です。実際の受給額・保険料はハローワーク・年金事務所・自治体窓口・健保組合へご確認ください。</p>
+      <p>&copy; やさしい退職ガイド 損しないお金の知恵</p>
+    </div>
+  </footer>
+
+  <script src="assets/rates.js"></script>
+  <script src="assets/affiliate-config.js"></script>
+  <script src="assets/calculator.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
